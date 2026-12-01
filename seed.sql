@@ -1,0 +1,4 @@
+INSERT OR IGNORE INTO sessions(id, title, project_day, start_time, capacity) VALUES
+('S1', 'Algebra', 8, '16:00', 3),
+('S2', 'Resume review', 9, '17:00', 2),
+('S3', 'Python', 10, '16:00', 4);

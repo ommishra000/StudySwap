@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudySwap — Learn together</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Study<span>Swap</span></a>
+    <span class="tagline">Peer learning, made easier</span>
+    <span class="api-status" id="apiStatus">Checking API…</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR STUDY COMMUNITY</p>
+        <h1>Find your people.<br><span>Learn together.</span></h1>
+        <p class="hero-copy">Book a focused peer session, share ideas, and make progress together.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-card card-one">∑</div><div class="art-card card-two">{"</>"}</div><div class="art-card card-three">A+</div></div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">UPCOMING SESSIONS</p><h2>Choose a session</h2></div>
+      <button class="button button-light" id="refreshBtn">↻ Refresh</button>
+    </section>
+    <div id="message" class="message hidden" role="status"></div>
+    <section id="sessions" class="session-grid" aria-live="polite"></section>
+
+    <section class="manage-panel">
+      <div><p class="eyebrow">YOUR BOOKING</p><h2>Manage a reservation</h2><p class="muted">Enter the booking ID shown after a successful booking to cancel it.</p></div>
+      <form id="cancelForm" class="cancel-form">
+        <label for="bookingId">Booking ID</label>
+        <div class="inline-form"><input id="bookingId" type="number" min="1" placeholder="e.g. 1" required><button class="button button-danger" type="submit">Cancel booking</button></div>
+      </form>
+    </section>
+    <footer>StudySwap · A local peer-session booking demo</footer>
+  </main>
+  <dialog id="bookingDialog">
+    <form id="bookingForm" method="dialog">
+      <button class="dialog-close" type="button" id="closeDialog" aria-label="Close">×</button>
+      <p class="eyebrow">SAVE YOUR PLACE</p><h2 id="dialogTitle">Book a session</h2>
+      <p class="muted" id="dialogMeta"></p>
+      <input type="hidden" id="sessionId">
+      <label for="alias">Your fictional alias</label>
+      <input id="alias" maxlength="32" placeholder="e.g. owl42" required>
+      <p class="hint">Use a fictional alias only. No real names, emails, or student IDs.</p>
+      <button class="button button-primary full" type="submit">Confirm booking</button>
+    </form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
